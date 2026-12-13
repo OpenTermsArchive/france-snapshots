@@ -2729,27 +2729,38 @@ window.location.reload();
 
 ">
 
-<div class="swiper-container">
-<div class="swiper-wrapper">
 
 
-<!-- dwMarker="content" dwContentID="901838b272fb0e1193b8791b81" assetID="hb_jours_aigle" -->
-<div class="header-banner-item swiper-slide">
-<a href="https://www.aigle.com/fr/fr/jours-aigle"><strong>Jours Aigle :</strong> -20% dès 2 articles achetés* au panier. Commandez avant le 20 décembre 23h59 pour une livraison au pied du sapin.</a>
+<!-- dwMarker="content" dwContentID="8c5222fc869028e974b37ce961" assetID="hb_jours_aigle_countdown" -->
+<div class="header-banner-item">
+<a href="https://www.aigle.com/fr/fr/jours-aigle" 
+   style="display:block; text-align:center; font-size:16px; text-decoration:none; color:inherit;">
+  Plus que <span id="countdown" style="font-weight:bold"></span> pour profiter des JOURS AIGLE | <u>EN PROFITER</u>
+</a>
+
+<script>
+var countDownDate = new Date("December 13, 2026 23:59:00").getTime();
+
+var x = setInterval(function() {
+  var now = new Date().getTime();
+  var distance = countDownDate - now;
+
+  var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+  var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+  document.getElementById("countdown").innerHTML =
+    days + " jours " + hours + " h " + minutes + " min " + seconds + " s";
+
+  if (distance < 0) {
+    clearInterval(x);
+    document.getElementById("countdown").innerHTML = "";
+  }
+}, 1000);
+</script>
 </div>
 
-<!-- dwMarker="content" dwContentID="98591dea4df67c95bb83979fc6" assetID="hb_cutoff_noel" -->
-<div class="header-banner-item swiper-slide">
-<a>Commandez <strong>avant le 20 décembre 23h59</strong> pour une livraison au pied du sapin</a>
-</div>
-
-<!-- dwMarker="content" dwContentID="8e74702b89a48e5346c3fa0477" assetID="hb_reassurance_liv" -->
-<div class="header-banner-item swiper-slide">
-<a>Livraison offerte en point relais dès 159€ d'achat. Retours et échanges offerts sous 30 jours</a>
-</div>
-
-</div>
-</div>
 
 </div>
 
